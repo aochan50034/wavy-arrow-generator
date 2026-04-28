@@ -13,6 +13,7 @@ const config = {
 // DOM要素の取得
 const amplitudeSlider = document.getElementById('amplitude');
 const frequencySlider = document.getElementById('frequency');
+const lineWidthSlider = document.getElementById('lineWidth');
 const colorPicker = document.getElementById('color');
 const arrowSizeSlider = document.getElementById('arrowSize');
 const showArrowCheckbox = document.getElementById('showArrow');
@@ -21,6 +22,7 @@ const downloadPNGBtn = document.getElementById('downloadPNG');
 const downloadSVGBtn = document.getElementById('downloadSVG');
 const amplitudeValue = document.getElementById('amplitudeValue');
 const frequencyValue = document.getElementById('frequencyValue');
+const lineWidthValue = document.getElementById('lineWidthValue');
 const arrowSizeValue = document.getElementById('arrowSizeValue');
 
 // 波線矢印のSVGパスを生成する関数
@@ -203,6 +205,12 @@ amplitudeSlider.addEventListener('input', (e) => {
 frequencySlider.addEventListener('input', (e) => {
     config.frequency = parseFloat(e.target.value);
     frequencyValue.textContent = config.frequency;
+    updatePreview();
+});
+
+lineWidthSlider.addEventListener('input', (e) => {
+    config.lineWidth = parseFloat(e.target.value);
+    lineWidthValue.textContent = config.lineWidth;
     updatePreview();
 });
 
